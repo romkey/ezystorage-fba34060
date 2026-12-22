@@ -26,3 +26,17 @@ jobs:
 
       - name: Impossible parameters are rejected
         run: make test
+
+  fit:
+    name: Assembled parts fit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install OpenSCAD
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends openscad
+
+      - name: Check for collisions
+        run: make fit

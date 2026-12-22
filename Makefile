@@ -1,9 +1,10 @@
-# Regenerate the STL, 3MF and preview files from desiccant_holders.scad.
+# Regenerate the STL, 3MF and preview files from the OpenSCAD sources.
 #
 #   make          # models and preview images
 #   make models   # STL and 3MF only
 #   make check    # validate the meshes
 #   make test     # confirm that impossible parameters are rejected
+#   make fit      # confirm that assembled parts do not collide
 #
 # OpenSCAD 2024+ renders much faster with OPENSCAD_FLAGS=--backend=manifold
 
@@ -14,55 +15,60 @@ PYTHON         ?= python3
 # Set OUT=build/ to render somewhere other than the committed files
 OUT            ?=
 
-SRC   := desiccant_holders.scad
-PARTS := arc_body arc_body_tall arc_lid hub_body hub_lid
-STLS  := $(PARTS:%=$(OUT)stl/%.stl)
+HOLDERS := desiccant_holders.scad
+RACK    := spool_rack.scad
+SRC     := $(HOLDERS) $(RACK)
+RACK_PARTS := feed_base storage_base separator
+PARTS := arc_body arc_body_tall arc_lid hub_body hub_lid corner_body corner_lid $(RACK_PARTS)
+STLS := $(PARTS:%=$(OUT)stl/%.stl)
 TMFS  := $(PARTS:%=$(OUT)3mf/%.3mf)
-VIEWS := layout arc_body arc_lid hub_body
+RACK_VIEWS := feed_layout storage_layout feed_base separator
+VIEWS := layout arc_body arc_lid hub_body corner_body $(RACK_VIEWS)
 PNGS  := $(VIEWS:%=images/%.png)
 
-ARGS_arc_body      := -D 'part="arc_body"'
+# Each output is named after the part it shows, except the tall cassette
 ARGS_arc_body_tall := -D 'part="arc_body"' -D arc_height=190
-ARGS_arc_lid       := -D 'part="arc_lid"'
-ARGS_hub_body      := -D 'part="hub_body"'
-ARGS_hub_lid       := -D 'part="hub_lid"'
-ARGS_layout        := -D 'part="layout"'
+ARGS   = $(or $(ARGS_$*),-D 'part="$*"')
+SOURCE = $(if $(filter $*,$(RACK_PARTS) $(RACK_VIEWS)),$(RACK),$(HOLDERS))
 
 CAM_layout   := 150,110,75,50,0,50,1000
 CAM_arc_body := 105,0,40,55,0,235,420
 CAM_arc_lid  := 105,0,0,50,0,235,400
 CAM_hub_body := 0,0,30,55,0,30,230
+CAM_corner_body    := 85,22,61,60,0,300,360
+CAM_feed_layout    := 0,0,80,60,0,35,900
+CAM_storage_layout := 0,0,80,60,0,35,900
+CAM_feed_base      := 65,0,50,60,0,215,520
+CAM_separator      := 0,105,0,0,0,0,560
 
 RENDER = $(OPENSCAD) $(OPENSCAD_FLAGS) --hardwarnings
+export OPENSCAD OPENSCAD_FLAGS
 
-.PHONY: all models images check test clean
+.PHONY: all models images check test fit clean
 all: models images
 models: $(STLS) $(TMFS)
 images: $(PNGS)
 
 $(OUT)stl/%.stl: $(SRC)
 	@mkdir -p $(@D)
-	$(RENDER) $(ARGS_$*) --export-format binstl -o $@ $<
+	$(RENDER) $(ARGS) --export-format binstl -o $@ $(SOURCE)
 
 $(OUT)3mf/%.3mf: $(SRC)
 	@mkdir -p $(@D)
-	$(RENDER) $(ARGS_$*) -o $@ $<
+	$(RENDER) $(ARGS) -o $@ $(SOURCE)
 
 images/%.png: $(SRC)
 	@mkdir -p $(@D)
-	$(RENDER) $(ARGS_$*) --render --imgsize=1200,900 --camera=$(CAM_$*) -o $@ $<
+	$(RENDER) $(ARGS) --render --imgsize=1200,900 --camera=$(CAM_$*) -o $@ $(SOURCE)
 
 check: models
 	$(PYTHON) scripts/check_mesh.py $(STLS) $(TMFS)
 
 test:
-	@mkdir -p build
-	@for bad in arc_height=230 arc_span=119 hub_d=60 slot=9 'part="nope"'; do \
-	  if $(OPENSCAD) $(OPENSCAD_FLAGS) -D "$$bad" -o build/bad.stl $(SRC) >build/bad.log 2>&1 \
-	     || ! grep -q "Assertion" build/bad.log; then \
-	    echo "expected an assertion failure for $$bad"; exit 1; \
-	  else echo "rejected $$bad"; fi; \
-	done
+	$(PYTHON) scripts/run_tests.py params
+
+fit:
+	$(PYTHON) scripts/run_tests.py fit
 
 clean:
 	rm -f $(STLS) $(TMFS) $(PNGS)
