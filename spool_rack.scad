@@ -1,9 +1,8 @@
-// Rack for four filament spools standing side by side in an Ezy Storage 18 L
+// Rack for four filament spools hanging side by side in an Ezy Storage 18 L
 // IP67 bin (FBA34060), with thin separators between them.
 //
 //   feed_base    - half a base with an upright that holds a dowel; print two.
-//                  The spools hang on the dowel and turn, to feed a printer
-//   storage_base - the same without the upright, for storage only; print two
+//                  The spools hang on the dowel and spin, to feed a printer
 //   separator    - thin divider that stands in the base; print three
 //
 // Desiccant goes in the corner troughs from desiccant_holders.scad.
@@ -12,7 +11,7 @@
 use <desiccant_holders.scad>
 
 /* [What to render] */
-part = "feed_layout"; // [feed_layout, storage_layout, feed_base, storage_base, separator]
+part = "feed_layout"; // [feed_layout, feed_base, separator]
 
 /* [Bin interior, at the floor (its narrowest)] */
 bin_length = 315;
@@ -113,14 +112,14 @@ module sep_slots() {
         translate([i * pitch - w / 2, -rail_out - 1]) square([w, 2 * rail_out + 2]);
 }
 
-module storage_base() {
+// The part that lies on the bin floor
+module floor_frame() {
     slab(0, slot_floor) rails();
     slab(slot_floor - eps, rail_h - slot_floor + eps) difference() {
         rails();
         sep_slots();
     }
-    // Low cross ties, clear of the flanges of spools that stand on the floor:
-    // one under the middle of a spool, one beyond the last spool
+    // Low cross ties: one under the middle of a spool, one under the upright
     slab(0, tie_h) translate([pitch / 2 - 6, -rail_y]) square([12, 2 * rail_y]);
     slab(0, tie_h) translate([inner, -rail_y]) square([upright_t, 2 * rail_y]);
 }
@@ -155,7 +154,7 @@ module stand(x, t) {
 }
 
 module feed_base() {
-    storage_base();
+    floor_frame();
     stand(outer - cheek, cheek) upright_2d();
     stand(inner, upright_t - cheek + eps) difference() {
         upright_2d();
@@ -260,20 +259,17 @@ module pair() {
     for (r = [0, 180]) rotate(r) children();
 }
 
-module layout(feed) {
+module layout() {
     bin_floor();
-    color("#f4a259") pair() if (feed) feed_base(); else storage_base();
+    color("#f4a259") pair() feed_base();
     color("#8ecae6") separators();
     troughs();
-    if (feed) color("#d4a373") dowel();
+    color("#d4a373") dowel();
     // Leave the front spools out so the rack can be seen
-    z = feed ? spool_z : spool_d / 2;
-    for (i = [0, 1]) spool((i - (count - 1) / 2) * pitch, z);
+    for (i = [0, 1]) spool((i - (count - 1) / 2) * pitch, spool_z);
 }
 
 if (part == "feed_base") feed_base();
-else if (part == "storage_base") storage_base();
 else if (part == "separator") separator();
-else if (part == "feed_layout") layout(true);
-else if (part == "storage_layout") layout(false);
+else if (part == "feed_layout") layout();
 else assert(false, str("unknown part: ", part));

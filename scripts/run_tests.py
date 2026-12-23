@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OPENSCAD = [os.environ.get("OPENSCAD") or "openscad",
             *shlex.split(os.environ.get("OPENSCAD_FLAGS", ""))]
 JOBS = min(8, os.cpu_count() or 1)
-FIT_CASES = range(15)
+FIT_CASES = range(12)
 BAD_PARAMS = [
     ("desiccant_holders.scad", bad) for bad in (
         "arc_height=230", "arc_span=119", "hub_d=60", "slot=9",

@@ -13,15 +13,15 @@ printer filament in an
 | Setup | Spools | What to print |
 | --- | --- | --- |
 | [Feed from the bin](#feed-from-the-bin) | 4, hanging on a dowel | 2 feed bases, 3 separators, 4 corner troughs with lids |
-| [Upright storage](#upright-storage) | 4, standing | 2 storage bases, 3 separators, 4 corner troughs with lids |
 | [Flat storage](#flat-storage) | 3, stacked | 1 arc cassette with lid, hub canisters if you like |
 
 ## Feed from the bin
 
 ![Feed rack with two of its four spools left out](images/feed_layout.png)
 
-Four spools hang on one dowel and turn freely. The front two are left out of
-the picture so the rack can be seen.
+Four spools hang by their centre holes on one fixed dowel and spin on it.
+Nothing supports or rolls against the rims, which suits cardboard spools. The
+front two are left out of the picture so the rack can be seen.
 
 - **Feed base.** Two identical halves lock together like a jigsaw. Each has an
   upright with an open cradle for the dowel.
@@ -54,15 +54,6 @@ of the long wall. Fit the outlets high on the wall, and check that they clear
 the latches and lid before drilling. **Drilling ends the IP67 rating**, and air
 will get in slowly through the tubes, so plug any that are not in use.
 
-## Upright storage
-
-![Storage base with two of its four spools left out](images/storage_layout.png)
-
-The same separators and troughs on a flat base with no uprights. The spools
-stand on the bin floor and lift out one at a time. The feed base works here too:
-just leave out the dowel. If you only want desiccant, the troughs also work on
-their own and keep the spools from rolling.
-
 ## Flat storage
 
 ![Three spools, the arc cassette and hub canisters on the bin floor](images/layout.png)
@@ -78,7 +69,6 @@ their own and keep the spools from rolling.
 | Part | STL | 3MF | Size (mm) | Holds, approx. |
 | --- | --- | --- | --- | --- |
 | Feed base, half | [STL](stl/feed_base.stl) | [3MF](3mf/feed_base.3mf) | 175 × 116 × 133 | |
-| Storage base, half | [STL](stl/storage_base.stl) | [3MF](3mf/storage_base.3mf) | 175 × 116 × 10 | |
 | Separator | [STL](stl/separator.stl) | [3MF](3mf/separator.3mf) | 202 × 201 × 1.6 | |
 | Corner trough | [STL](stl/corner_body.stl) | [3MF](3mf/corner_body.3mf) | 46 × 48 × 122 | 160 mL, 110 g |
 | Corner lid | [STL](stl/corner_lid.stl) | [3MF](3mf/corner_lid.3mf) | 46 × 48 × 7.5 | |
@@ -108,7 +98,7 @@ the narrow end, at the floor. The designs use those smaller numbers.
 **The interior has not been checked with a ruler yet**, so measure yours before
 a long print.
 
-The upright setups are the tight ones. They assume:
+The feed rack is the tight one. It assumes:
 
 - Spools up to **200 mm across and 67 mm wide**, with a centre hole of about
   50 to 58 mm. Each spool has 2.4 mm of side play. Measure your widest spool,
@@ -140,7 +130,7 @@ already wet, so dry that first.
 
 ## Customizing
 
-Open [`spool_rack.scad`](spool_rack.scad) (bases and separators) or
+Open [`spool_rack.scad`](spool_rack.scad) (base and separators) or
 [`desiccant_holders.scad`](desiccant_holders.scad) (everything that holds
 desiccant) in OpenSCAD and use the Customizer.
 

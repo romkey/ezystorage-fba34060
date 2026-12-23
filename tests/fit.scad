@@ -9,7 +9,6 @@ $fn = 96;
 case = 0;
 hanging = 107;      // spool centres on the dowel (spool_z)
 low = 104;          // the same with a large 58 mm bore
-standing = 100.05;  // spools standing on the bin floor
 
 // A lid rests on the rim. Older OpenSCAD reports that contact as a flat,
 // zero-volume overlap, so hold the lid 0.01 mm off.
@@ -29,10 +28,7 @@ if (case == 5) intersection() {
 }
 if (case == 6) intersection() { union() { pair() feed_base(); separators(); } spools(hanging); }
 if (case == 7) intersection() { union() { pair() feed_base(); separators(); } spools(low); }
-if (case == 8) intersection() { union() { pair() feed_base(); separators(); } spools(standing); }
-if (case == 9) intersection() { union() { pair() storage_base(); separators(); } spools(standing); }
-if (case == 10) intersection() { troughs(); spools(low); }
-if (case == 11) intersection() { troughs(); spools(standing); }
-if (case == 12) intersection() { body("arc", 95); fitted_lid("arc", 95); }
-if (case == 13) intersection() { body("hub", 62); fitted_lid("hub", 62); }
-if (case == 14) intersection() { body("corner", 122); fitted_lid("corner", 122); }
+if (case == 8) intersection() { troughs(); spools(low); }
+if (case == 9) intersection() { body("arc", 95); fitted_lid("arc", 95); }
+if (case == 10) intersection() { body("hub", 62); fitted_lid("hub", 62); }
+if (case == 11) intersection() { body("corner", 122); fitted_lid("corner", 122); }

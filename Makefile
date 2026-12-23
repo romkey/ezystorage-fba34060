@@ -18,11 +18,11 @@ OUT            ?=
 HOLDERS := desiccant_holders.scad
 RACK    := spool_rack.scad
 SRC     := $(HOLDERS) $(RACK)
-RACK_PARTS := feed_base storage_base separator
+RACK_PARTS := feed_base separator
 PARTS := arc_body arc_body_tall arc_lid hub_body hub_lid corner_body corner_lid $(RACK_PARTS)
 STLS := $(PARTS:%=$(OUT)stl/%.stl)
 TMFS  := $(PARTS:%=$(OUT)3mf/%.3mf)
-RACK_VIEWS := feed_layout storage_layout feed_base separator
+RACK_VIEWS := feed_layout feed_base separator
 VIEWS := layout arc_body arc_lid hub_body corner_body $(RACK_VIEWS)
 PNGS  := $(VIEWS:%=images/%.png)
 
@@ -37,7 +37,6 @@ CAM_arc_lid  := 105,0,0,50,0,235,400
 CAM_hub_body := 0,0,30,55,0,30,230
 CAM_corner_body    := 85,22,61,60,0,300,360
 CAM_feed_layout    := 0,0,80,60,0,35,900
-CAM_storage_layout := 0,0,80,60,0,35,900
 CAM_feed_base      := 65,0,50,60,0,215,520
 CAM_separator      := 0,105,0,0,0,0,560
 

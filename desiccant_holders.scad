@@ -4,7 +4,7 @@
 // Spools lying flat, in one stack against one end of the bin:
 //   arc    - curved cassette that stands in the pocket beside the stack
 //   hub    - round canister that drops into the spools' centre holes
-// Spools standing up, side by side:
+// Spools hanging side by side:
 //   corner - trough that lies along the floor in the corner under the spools
 //            (see spool_rack.scad for the matching rack and separators)
 //
