@@ -18,11 +18,11 @@ OUT            ?=
 HOLDERS := desiccant_holders.scad
 RACK    := spool_rack.scad
 SRC     := $(HOLDERS) $(RACK)
-RACK_PARTS := feed_base separator
+RACK_PARTS := feed_base separator dowel_full dowel_half dowel_pin
 PARTS := arc_body arc_body_tall arc_lid hub_body hub_lid corner_body corner_lid $(RACK_PARTS)
 STLS := $(PARTS:%=$(OUT)stl/%.stl)
 TMFS  := $(PARTS:%=$(OUT)3mf/%.3mf)
-RACK_VIEWS := feed_layout feed_base separator
+RACK_VIEWS := feed_layout feed_base separator dowel_half
 VIEWS := layout arc_body arc_lid hub_body corner_body $(RACK_VIEWS)
 PNGS  := $(VIEWS:%=images/%.png)
 
@@ -39,6 +39,7 @@ CAM_corner_body    := 85,22,61,60,0,300,360
 CAM_feed_layout    := 0,0,80,60,0,35,900
 CAM_feed_base      := 65,0,50,60,0,215,520
 CAM_separator      := 0,105,0,0,0,0,560
+CAM_dowel_half     := 73,0,10,65,0,310,430
 
 RENDER = $(OPENSCAD) $(OPENSCAD_FLAGS) --hardwarnings
 export OPENSCAD OPENSCAD_FLAGS

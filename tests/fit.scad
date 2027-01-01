@@ -32,3 +32,8 @@ if (case == 8) intersection() { troughs(); spools(low); }
 if (case == 9) intersection() { body("arc", 95); fitted_lid("arc", 95); }
 if (case == 10) intersection() { body("hub", 62); fitted_lid("hub", 62); }
 if (case == 11) intersection() { body("corner", 122); fitted_lid("corner", 122); }
+if (case == 12) intersection() { printed_halves(); printed_pin(); }
+if (case == 13) intersection() {
+    union() { pair() feed_base(); separators(); }
+    translate([0, 0, 0.02]) printed_dowel();
+}

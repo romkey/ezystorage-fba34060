@@ -4,6 +4,9 @@
 //   feed_base    - half a base with an upright that holds a dowel; print two.
 //                  The spools hang on the dowel and spin, to feed a printer
 //   separator    - thin divider that stands in the base; print three
+//   dowel_full   - printed dowel in one piece, for beds over 300 mm; print one
+//   dowel_half   - half of the same dowel, for smaller beds; print two
+//   dowel_pin    - joins the two dowel halves; print one
 //
 // Desiccant goes in the corner troughs from desiccant_holders.scad.
 // Everything prints without supports. SPDX-License-Identifier: MIT
@@ -11,7 +14,7 @@
 use <desiccant_holders.scad>
 
 /* [What to render] */
-part = "feed_layout"; // [feed_layout, feed_base, separator]
+part = "feed_layout"; // [feed_layout, feed_base, separator, dowel_full, dowel_half, dowel_pin]
 
 /* [Bin interior, at the floor (its narrowest)] */
 bin_length = 315;
@@ -30,6 +33,8 @@ spool_bore = 52;
 // 25.4 is a 1 inch dowel
 dowel_d = 25.4;
 dowel_clearance = 0.8;
+// Two-piece printed dowel only: looseness of the pin that joins the halves
+pin_clearance = 0.3;
 // Height of the spools' centres above the bin floor
 spool_z = 107;
 
@@ -63,6 +68,11 @@ joint_x = 15;                       // keeps the joint away from the middle slot
 axis_z = spool_z + (spool_bore - dowel_d) / 2;
 cradle_r = (dowel_d + dowel_clearance) / 2;
 dowel_len = 2 * (outer - cheek) - 1.5;
+// The printed dowel has a flat underneath, cut where its sides reach 45 degrees
+flat_z = dowel_d / 2 * cos(45);
+pin_w = 0.6 * dowel_d;              // across the flats of the octagon
+pin_len = 120;
+pin_up = 0.04 * dowel_d;            // off centre, for more material under it
 sep_r = spool_d / 2 + 1;
 sep_z = sep_r + 4;
 
@@ -210,6 +220,57 @@ module separator() {
     linear_extrude(height = sep_t) separator_2d();
 }
 
+// ---- Printed dowel --------------------------------------------------------
+
+// Octagon standing on a flat, so neither the pin nor its hole needs support
+module octagon(w) {
+    rotate(22.5) circle(d = w / cos(22.5), $fn = 8);
+}
+
+module dowel_2d() {
+    intersection() {
+        circle(d = dowel_d);
+        translate([-dowel_d, -flat_z]) square(2 * dowel_d);
+    }
+}
+
+// Both versions lie along x and are printed lying down, so that the layers run
+// along the dowel and the spools cannot snap it between them.
+module dowel_full() {
+    translate([0, 0, flat_z]) stand(-dowel_len / 2, dowel_len) dowel_2d();
+}
+
+// The joint is at x = 0
+module dowel_half() {
+    translate([0, 0, flat_z]) difference() {
+        stand(0, dowel_len / 2) dowel_2d();
+        stand(-1, pin_len / 2 + 2)
+            translate([0, pin_up]) octagon(pin_w + pin_clearance);
+    }
+}
+
+module dowel_pin() {
+    translate([0, 0, pin_w / 2]) hull() {
+        stand(-pin_len / 2 + 1, pin_len - 2) octagon(pin_w);
+        stand(-pin_len / 2, pin_len) octagon(pin_w - 2);
+    }
+}
+
+// Put together, with the dowel's axis on the x axis
+module printed_pin() {
+    translate([0, 0, pin_up - pin_w / 2]) dowel_pin();
+}
+
+module printed_halves() {
+    translate([0, 0, -flat_z]) pair() dowel_half();
+}
+
+// Resting in the cradles on the two edges of its flat. The halves and pin
+// together have the same outline as the dowel in one piece.
+module printed_dowel() {
+    translate([0, 0, axis_z - sqrt(pow(cradle_r, 2) - pow(flat_z, 2))]) dowel_full();
+}
+
 // ---- Layout preview -------------------------------------------------------
 
 module spool(x, z) {
@@ -271,5 +332,8 @@ module layout() {
 
 if (part == "feed_base") feed_base();
 else if (part == "separator") separator();
+else if (part == "dowel_full") dowel_full();
+else if (part == "dowel_half") dowel_half();
+else if (part == "dowel_pin") dowel_pin();
 else if (part == "feed_layout") layout();
 else assert(false, str("unknown part: ", part));

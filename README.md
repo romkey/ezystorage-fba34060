@@ -12,7 +12,7 @@ printer filament in an
 
 | Setup | Spools | What to print |
 | --- | --- | --- |
-| [Feed from the bin](#feed-from-the-bin) | 4, hanging on a dowel | 2 feed bases, 3 separators, 4 corner troughs with lids |
+| [Feed from the bin](#feed-from-the-bin) | 4, hanging on a dowel | 2 feed bases, 3 separators, 4 corner troughs with lids; a [dowel](#the-dowel), bought or printed |
 | [Flat storage](#flat-storage) | 3, stacked | 1 arc cassette with lid, hub canisters if you like |
 
 ## Feed from the bin
@@ -32,8 +32,19 @@ front two are left out of the picture so the rack can be seen.
 - **Corner troughs.** Desiccant lies along the floor in the corners under the
   spools. About 160 mL (110 g) each, 450 g for all four.
 
-You also need a **1 inch (25.4 mm) dowel cut to 293 mm (11 9/16 in)**. The
-cradle takes up to 26.2 mm; for another size, change `dowel_d`.
+### The dowel
+
+Use one of these:
+
+- **Wood.** A 1 inch (25.4 mm) dowel cut to 293 mm (11 9/16 in). The cradle
+  takes up to 26.2 mm; for another size, change `dowel_d`.
+- **Printed in one piece.** The stronger and simpler choice, if the 294 mm
+  dowel fits your bed, as it should on a Prusa XL or Bambu Lab H3C.
+- **Printed in two pieces.** Two dowel halves and one dowel pin. Push the
+  pin into one half as far as it goes, then push the other half on until the
+  two meet. No glue is needed: the uprights stop the halves from sliding apart.
+
+Set a printed dowel in the cradles with its flat side down.
 
 ### Assembly
 
@@ -70,6 +81,9 @@ will get in slowly through the tubes, so plug any that are not in use.
 | --- | --- | --- | --- | --- |
 | Feed base, half | [STL](stl/feed_base.stl) | [3MF](3mf/feed_base.3mf) | 175 × 116 × 133 | |
 | Separator | [STL](stl/separator.stl) | [3MF](3mf/separator.3mf) | 202 × 201 × 1.6 | |
+| Dowel, one piece | [STL](stl/dowel_full.stl) | [3MF](3mf/dowel_full.3mf) | 294 × 25 × 22 | |
+| Dowel half | [STL](stl/dowel_half.stl) | [3MF](3mf/dowel_half.3mf) | 147 × 25 × 22 | |
+| Dowel pin | [STL](stl/dowel_pin.stl) | [3MF](3mf/dowel_pin.3mf) | 120 × 15 × 15 | |
 | Corner trough | [STL](stl/corner_body.stl) | [3MF](3mf/corner_body.3mf) | 46 × 48 × 122 | 160 mL, 110 g |
 | Corner lid | [STL](stl/corner_lid.stl) | [3MF](3mf/corner_lid.3mf) | 46 × 48 × 7.5 | |
 | Arc cassette | [STL](stl/arc_body.stl) | [3MF](3mf/arc_body.3mf) | 198 × 63 × 95 | 440 mL, 310 g |
@@ -80,9 +94,9 @@ will get in slowly through the tubes, so plug any that are not in use.
 
 Weights assume silica gel at about 0.7 g/mL.
 
-| Feed base | Separator | Corner trough | Arc cassette | Hub canister |
-| --- | --- | --- | --- | --- |
-| ![Feed base](images/feed_base.png) | ![Separator](images/separator.png) | ![Corner trough](images/corner_body.png) | ![Arc cassette](images/arc_body.png) | ![Hub canister](images/hub_body.png) |
+| Feed base | Separator | Dowel half | Corner trough | Arc cassette | Hub canister |
+| --- | --- | --- | --- | --- | --- |
+| ![Feed base](images/feed_base.png) | ![Separator](images/separator.png) | ![Dowel half](images/dowel_half.png) | ![Corner trough](images/corner_body.png) | ![Arc cassette](images/arc_body.png) | ![Hub canister](images/hub_body.png) |
 
 ## Will it fit?
 
@@ -109,9 +123,14 @@ The feed rack is the tight one. It assumes:
 ## Printing
 
 - Print in the orientation supplied: troughs, cassettes and canisters upright,
-  lids with the skirt up, separators flat.
+  lids with the skirt up, separators flat, dowel parts lying down.
 - 0.4 mm nozzle, 0.2 mm layers, no supports. For the feed base use at least
   3 walls and 25 % infill, since it carries the spools.
+- Print the dowel, whole or in halves, with at least 4 walls and 40 % infill. Use
+  a brim on the one-piece dowel, whose ends are more likely to lift. Print the
+  pin solid (100 % infill), since it carries the load across the joint. Do not
+  stand any of them on end: the layers would split under the spools. If the pin is too tight
+  or too loose, change `pin_clearance`.
 - PETG or PLA both work. Take the desiccant out before drying it in an oven.
 - The separators need a bed of about 205 × 205 mm.
 - Print one small holder and its lid first to test the snap fit. If the lid is
@@ -130,7 +149,7 @@ already wet, so dry that first.
 
 ## Customizing
 
-Open [`spool_rack.scad`](spool_rack.scad) (base and separators) or
+Open [`spool_rack.scad`](spool_rack.scad) (base, separators and dowel) or
 [`desiccant_holders.scad`](desiccant_holders.scad) (everything that holds
 desiccant) in OpenSCAD and use the Customizer.
 
@@ -139,6 +158,7 @@ desiccant) in OpenSCAD and use the Customizer.
 | Rack | `spool_w`, `spool_play` | 67, 2.4 | Widest spool, and its side play |
 | Rack | `spool_bore`, `spool_z` | 52, 107 | Spool hole, and height of the spool centres |
 | Rack | `dowel_d`, `dowel_clearance` | 25.4, 0.8 | Dowel fit |
+| Rack | `pin_clearance` | 0.3 | Looseness of the pin in the printed dowel |
 | Rack | `sep_t`, `sep_clearance` | 1.6, 0.4 | Separator thickness, and looseness in the base |
 | Holders | `corner_length`, `corner_height` | 122, 48 | Corner trough size |
 | Holders | `arc_height`, `arc_span`, `arc_depth` | 95, 100, 28 | Cassette size; use a span of about 80 for a 180 mm bed |
